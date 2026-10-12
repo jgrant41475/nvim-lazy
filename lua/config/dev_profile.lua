@@ -12,8 +12,9 @@
 local M = {}
 
 -- Each profile reduced to what we need, with `databases` (an ordered YAML map)
--- turned into a list so the order survives JSON decoding.
-local QUERY = [[with_entries(.value |= {
+-- turned into a list so the order survives JSON decoding. `layouts` holds layout
+-- templates, not a profile.
+local QUERY = [[del(.layouts) | with_entries(.value |= {
   "path": .path,
   "aliases": (.aliases // []),
   "dbs": ((.databases // {}) | to_entries | map({"name": (.value.name // .key), "url": .value.url}))
