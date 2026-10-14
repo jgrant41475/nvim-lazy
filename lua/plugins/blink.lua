@@ -11,6 +11,8 @@ return {
                 ['<Esc>'] = { 'hide', 'fallback' },
                 ['<S-Tab>'] = { 'select_prev', 'snippet_backward', 'fallback' },
                 ['<M-Space>'] = { 'select_and_accept', 'snippet_forward', 'show' },
+                -- Explicitly map Enter (<CR>) to select and accept the completion
+                ['<CR>'] = { 'accept', 'fallback' },
             },
         },
     },
